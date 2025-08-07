@@ -1,0 +1,67 @@
+<?php
+    include 'condb.php';
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="bootstrap/css/bootstrap.min.css"/>
+    <title>หน้าเเสดงข้อมูลสมาชิก</title>
+</head>
+<body>
+    <div class="container">
+    <div class="h2 text-center alert alert-primary mb-4 mt-4">ข้อมูลสมาชิก</div>
+
+    <a href="fr_member.php"class="btn btn-success mb-3">เพิ่มข้อมูลสมาชิก</a>
+    <Table class="table tabel-striped">
+        <tr>
+        <th>รหัสสมาชิก</th>
+        <th>ชื่อสมาชิก</th>
+        <th>นามสกุล</th>
+        <th>เบอร์โทร</th>
+        <th>ชื่อเล่น</th>
+        <th>เพศ</th>
+        <th>Edit</th>
+        <th>Delete</th>
+        </tr>
+
+    <?php
+    $sql = "SELECT * FROM tbmember ";
+    $result = mysqli_query($conn, $sql);
+  
+    while ($row = mysqli_fetch_array($result)) {
+
+    ?>
+
+    <tr>
+      <td><?=$row['id']?></td>
+      <td><?=$row['firstname']?></td>
+      <td><?=$row['lastmame']?></td>
+      <td><?=$row['tel']?></td>
+      <td><?=$row['nickname']?></td>
+      <td><?=$row['sex']?></td>
+      <td><a href="edit_member.php?id=<?=$row["id"]?>" class="btn btn-warning">Edit </a></td>
+      <td><a href="delete_member.php?id=<?=$row["id"] ?>" class="btn btn-danger" onclick="Del(this.href); return false">Delete</a></td>
+    </tr>
+    <?php
+      }
+      mysqli_close($conn);
+      ?>
+    </Table>
+    </div>
+</body>
+</html>
+
+
+<script language="JavaScript">
+    function Del(mypage){
+        var agree = confirm("ยืนยันการลบข้อมูล");
+        if (agree) {
+            window.location = mypage;
+        }
+    }
+
+
+</script>
